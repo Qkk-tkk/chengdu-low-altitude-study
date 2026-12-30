@@ -1,7 +1,17 @@
 # 成都低空经济 MATLAB 研究
 
-当前为研究展示材料。原始代码与可公开底层数据尚待整理。
+气象、航线与运营收支怎样共同影响低空经济方案？
 
-[在线作品](https://vwap-execution-study-fmq.ingeniousmeringue16.chatgpt.site/chengdu-matlab.html)
+[查看在线作品](https://vwap-execution-study-fmq.ingeniousmeringue16.chatgpt.site/chengdu-matlab.html)
 
-项目材料按交付版本保留。新增量化和智能体代码使用 AI 辅助开发，实验假设、结果来源及复现范围见项目说明。
+## 做了什么
+
+论文比较季节风险，规划文旅与通勤情景，并展示 A* 与 B 样条三维路径。网页新增利润敏感性测算：按原收支表年利润为 25.2 万元，客量与成本固定时票价下调约 13% 达到盈亏平衡。
+
+## 文件与运行
+
+三张 PNG 分别为季节气象、文旅网络和三维路径；在线作品可调整票价与能源成本。
+
+## 结果边界
+
+原始 MATLAB 脚本和底层数据尚未纳入仓库。网页计算属于设定情景，原表复算销售利润率约 11.7%。
