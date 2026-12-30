@@ -1,0 +1,21 @@
+% Run from repository root. Currency for annual calculations: RMB 10,000.
+routes = readtable('routes.csv','Encoding','UTF-8');
+seasons = readtable('seasons.csv','Encoding','UTF-8');
+annual = readtable('annual.csv','Encoding','UTF-8');
+amount = @(key) annual.amount_wan(strcmp(annual.item,key));
+ticket = amount('tourism') + amount('commute');
+ancillary = amount('ancillary');
+energy = amount('energy');
+other = amount('depreciation') + amount('payroll') + amount('lease_insurance') + amount('maintenance_airspace');
+assert(abs(ticket + ancillary - energy - other - 25.2) < 1e-8);
+routes.break_even_passengers = ceil(routes.cost_yuan ./ routes.ticket_yuan);
+writetable(routes,'route_results.csv','Encoding','UTF-8');
+[price,volume] = meshgrid(0.8:0.05:1.2);
+profit = ticket .* price .* volume + ancillary - energy - other;
+figure; contourf(price,volume,profit,12); colorbar; hold on;
+contour(price,volume,profit,[0 0],'k','LineWidth',2);
+xlabel('Fare multiplier'); ylabel('Passenger multiplier'); title('Annual profit (RMB 10,000)');
+saveas(gcf,'profit_surface.png');
+figure; bar(seasons.risk); xticks(1:height(seasons)); xticklabels(seasons.season);
+ylabel('Scenario risk index'); saveas(gcf,'seasonal_risk.png');
+fprintf('Break-even fare multiplier, base demand: %.4f\n',(other+energy-ancillary)/ticket);

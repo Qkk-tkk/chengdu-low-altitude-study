@@ -1,0 +1,5 @@
+season,temp_c,wind_m_s,visibility_km,risk,high_risk_percent
+春,16,2.0,4,0.45,25
+夏,26,1.8,8,0.32,12
+秋,18,1.6,5,0.48,28
+冬,6,2.2,3,0.68,38
